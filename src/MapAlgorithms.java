@@ -15,4 +15,29 @@ public class MapAlgorithms {
         }
         return sorted;
     }
+    static String route(CampusMap map, int start, int goal) {
+        int[] queue = new int[map.placeCount];
+        int[] parent = new int[map.placeCount];
+        boolean[] visited = new boolean[map.placeCount];
+        for (int i = 0; i < map.placeCount; i++) {
+            parent[i] = -1;
+        }
+        int head = 0;
+        int tail = 0;
+        queue[tail++] = start;
+        visited[start] = true;
+        while (head < tail) {
+            int current = queue[head++];
+            if (current == goal) {
+                break;
+            }
+            for (int j = 0; j < map.placeCount; j++) {
+                if (map.connected[current][j] && !visited[j]) {
+                    visited[j] = true;
+                    parent[j] = current;
+                    queue[tail++] = j;
+                }
+            }
+        }
+    }
 }
