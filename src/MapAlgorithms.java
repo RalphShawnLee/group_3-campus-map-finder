@@ -39,5 +39,15 @@ public class MapAlgorithms {
                 }
             }
         }
+        if (!visited[goal]) {
+            return null;
+        }
+        String path = map.places[goal];
+        int steps = 0;
+        for (int p = parent[goal]; p != -1; p = parent[p]) {
+            path = map.places[p] + " -> " + path;
+            steps++;
+        }
+        return path + " (" + steps + (steps == 1 ? " step)" : " steps)");
     }
 }
