@@ -17,6 +17,12 @@ public class Main {
             IO.println("3 Find route");
             IO.println("4 Exit");
             String choice = IO.readln("Choice: ");
+            if (choice == null || choice.strip().equals("4")) {
+                IO.println("Goodbye.");
+                return;
+            }
+     
+        
         }
 
     }
