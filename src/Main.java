@@ -21,6 +21,9 @@ public class Main {
                 IO.println("Goodbye.");
                 return;
             }
+            switch (choice.strip()) {
+                default -> IO.println("Invalid choice, enter 1-4.");
+}
      
         
         }
