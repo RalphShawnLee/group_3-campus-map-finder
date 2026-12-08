@@ -23,10 +23,17 @@ public class Main {
             }
             switch (choice.strip()) {
                 default -> IO.println("Invalid choice, enter 1-4.");
-}
-     
-        
+                case "1" -> listPlaces(map);
+                case "2" -> searchPlace(map);
+                case "3" -> findRoute(map);
+            }
         }
-
     }
+    static void listPlaces(CampusMap map) {
+        for (String name : MapAlgorithms.sortedPlaces(map)) {
+            IO.println(name);
+        }
+    }
+
+    
 }
