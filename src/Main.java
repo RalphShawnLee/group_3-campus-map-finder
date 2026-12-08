@@ -5,6 +5,9 @@ public class Main {
         CampusMap map;
         try {
             map = CampusMap.load(Path.of(args.length > 0 ? args[0] : "campus_map.txt"));
+        } catch (IOException e) {
+            IO.println("Error: " + e.getMessage());
+            return;
         }
 
     }
