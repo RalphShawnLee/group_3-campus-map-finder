@@ -9,6 +9,15 @@ public class Main {
             IO.println("Error: " + e.getMessage());
             return;
         }
+        map.print();
+        while (true) {
+            IO.println();
+            IO.println("1 List places A-Z");
+            IO.println("2 Search a place");
+            IO.println("3 Find route");
+            IO.println("4 Exit");
+            String choice = IO.readln("Choice: ");
+        }
 
     }
 }
