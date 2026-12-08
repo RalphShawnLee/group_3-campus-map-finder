@@ -43,6 +43,22 @@ public class Main {
         }
         map.printNeighbours(i);
     }
-
-    
+        static void findRoute(CampusMap map) {
+        String from = IO.readln("Start: ");
+        String to = IO.readln("Destination: ");
+        int a = from == null ? -1 : map.find(from.strip());
+        int b = to == null ? -1 : map.find(to.strip());
+        if (a == -1) {
+            IO.println("Place not found: " + from);
+        } else if (b == -1) {
+            IO.println("Place not found: " + to);
+        } else if (a == b) {
+            IO.println("You are already at " + map.places[a] + ".");
+        } else {
+            String path = MapAlgorithms.route(map, a, b);
+            IO.println(path == null
+                    ? "No route from " + map.places[a] + " to " + map.places[b] + "."
+                    : path);
+        }
+    }
 }
