@@ -34,6 +34,15 @@ public class Main {
             IO.println(name);
         }
     }
+    static void searchPlace(CampusMap map) {
+        String name = IO.readln("Place name: ");
+        int i = name == null ? -1 : map.find(name.strip());
+        if (i == -1) {
+            IO.println("Place not found: " + name);
+            return;
+        }
+        map.printNeighbours(i);
+    }
 
     
 }
